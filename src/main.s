@@ -3,8 +3,42 @@
 .global main
 .type main, %function
 main:
-    // TODO: replace this branch with your implementation.
-    b not_implemented
+        stp x29, x30, [sp, #-16]!
+    mov x29, sp
+
+    // Insert 5 into the array
+    ldr x0, =demo_array
+    ldr x1, =demo_length
+    ldur x1, [x1, #0]
+    ldr x2, =demo_capacity
+    ldur x2, [x2, #0]
+    mov x3, #5
+    bl insert
+
+    // Update length after successful insertion
+    cmp x0, #0
+    b.lt main_delete
+    ldr x1, =demo_length
+    stur x0, [x1, #0]
+
+main_delete:
+    // Delete 0 from the array
+    ldr x0, =demo_array
+    ldr x1, =demo_length
+    ldur x1, [x1, #0]
+    mov x2, #0
+    bl delete
+
+    // Update length after successful deletion
+    cmp x0, #0
+    b.lt main_done
+    ldr x1, =demo_length
+    stur x0, [x1, #0]
+
+main_done:
+    mov x0, #0
+    ldp x29, x30, [sp], #16
+    ret
 .size main, .-main
 .section .note.GNU-stack,"",@progbits
 
